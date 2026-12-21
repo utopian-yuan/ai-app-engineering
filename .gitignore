@@ -1,0 +1,23 @@
+# 本机环境与凭据
+.DS_Store
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.idea/
+.vscode/
+
+# 依赖、构建和测试输出
+node_modules/
+dist/
+coverage/
+.venv/
+__pycache__/
+*.log
+
+# 本地演练数据
+.local/
+*.sqlite
+*.sqlite3
+*.db
