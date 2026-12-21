@@ -11,7 +11,7 @@
 | 章节 | 要解决的问题与交付物 | 验收场景 | 进度 |
 | --- | --- | --- | --- |
 | [01 需求分析](chapters/01-requirements.md) | 写清谁有权把一条建议变成待办，交付可执行的验收用例 | 两条建议里有一项还没定，最后只生成一条待办 | 已提供 · [ch01](https://github.com/utopian-yuan/ai-app-engineering/tree/ch01) |
-| 02 产品设计 | 把原话、建议和决定放到一个复核页上 | 能改正建议、处理空值、忽略提议并核对最终清单 | 规划中 |
+| [02 产品设计](chapters/02-product-design.md) | 把原话、建议和决定放到一个复核页上 | 能改正建议、处理空值、忽略提议并核对最终清单 | 已提供 · [ch02](https://github.com/utopian-yuan/ai-app-engineering/tree/ch02) |
 
 ## 数据与业务流程
 

@@ -20,19 +20,35 @@
 
 ## 当前进度
 
-教程及配套源码持续建设中。第 1 章已提供需求分析、固定样例和可执行的验收测试。样例在本地运行，无需模型密钥。
+教程及配套源码持续建设中。公共主线规划 16 章，另有 3 个商业化选学模块。前两章已提供正文、示例与验收步骤。其余章节可在[课程目录](docs/README.md)查看学习目标和验收场景。
 
 | 章节 | 动手任务 | 章节版本 |
 | --- | --- | --- |
 | [01 需求分析](docs/chapters/01-requirements.md) | 把“帮我整理待办”写成可测试的业务规则 | [ch01](https://github.com/utopian-yuan/ai-app-engineering/tree/ch01) |
+| [02 产品设计](docs/chapters/02-product-design.md) | 把业务规则接到复核页，亲手修正和确认建议 | [ch02](https://github.com/utopian-yuan/ai-app-engineering/tree/ch02) |
 
-在安装了 Git 和 Node.js 22 或更高版本的环境中运行以下命令，无需安装第三方依赖。
+## 在本地试一次
+
+**只需浏览器。** [下载第 2 章示例与教程](https://github.com/utopian-yuan/ai-app-engineering/archive/refs/tags/ch02.zip)，解压后打开 `examples/meeting-actions/index.html`。修正第一条建议，确认后忽略第二条。页面应该显示已处理 2 条建议，清单中只有 1 条待办。
+
+示例使用固定的建议数据，无需模型密钥。刷新会重置进度。真实模型、服务端存储和多用户协作安排在后续章节。
+
+<details>
+<summary>查看复核页截图</summary>
+
+![会议行动项助手展示原话、复核表单与待办清单](docs/images/meeting-review.png)
+
+</details>
+
+**运行验收测试。** 安装 Git 和 Node.js 22 或更高版本后，执行以下命令，无需安装第三方依赖。
 
 ```sh
 git clone https://github.com/utopian-yuan/ai-app-engineering.git
 cd ai-app-engineering
 node --test examples/meeting-actions/review.test.js
 ```
+
+预期 6 项通过、0 项失败。也可以查看 [GitHub Actions 测试记录](https://github.com/utopian-yuan/ai-app-engineering/actions/workflows/check.yml)。
 
 ## 按目标选择路线
 

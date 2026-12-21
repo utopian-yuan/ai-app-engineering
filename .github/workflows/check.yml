@@ -18,5 +18,7 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 22
+      - name: 检查复核页脚本语法
+        run: node --check examples/meeting-actions/page.js
       - name: 验证会议行动项的复核规则
         run: node --test examples/meeting-actions/review.test.js
