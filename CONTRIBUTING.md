@@ -1,22 +1,20 @@
 # 参与《AI 应用工程：从需求到交付》
 
-欢迎提交读不懂的段落、跑不通的步骤和可复现的业务反例。纠正一个错误时，写清读到哪一章、执行了什么、预期看到什么，以及实际结果。请用虚构的组织、人员和业务数据复现问题。
+提交勘误时请写明章号、节号、代码提交、依赖版本、材料轮次、请求或练习编号、预期结果与实际现象。只提交可公开的合成数据。请勿附上真实项目材料、后台凭据或带账号的日志。
 
-## 写一章教程
+## 修改一章
 
-1. 在[课程目录](docs/README.md)找到这章要解决的问题，复制[章节模板](docs/templates/chapter.md)到 `docs/chapters/`。
-2. 先写一次能观察结果的操作，再补设计取舍和实现。用相对链接指向实际源码和测试。
-3. 在仓库根目录运行下面的命令。涉及页面交互时，按章末步骤走一遍成功和失败路径。
-4. 在变更说明里写出实际验证范围。区分固定样例、真实模型、本地环境和已部署服务。
-5. 章节和示例一起完成后，维护者用 `ch01`、`ch02` 这样的 Git 标签保留对应版本，并在首页和课程目录补上入口。后续修订保留已有标签。
+沿用[本书约定](docs/chapters/bid/WRITING.md)、[案例编号](docs/guide/cases.md)和[章节模板](docs/templates/chapter.md)。让读者完成一次能失败的操作，把同一处修改带回[验收卡](docs/guide/acceptance.md)。保持章号和上下章链接稳定。第 6～14 章的 `<!-- lab ... -->` 指向可装配的代码块，移动时与围栏一起移动。更新依赖时同步检查安装命令、锁文件和容器构建。
+
+从[配套工程](examples/bid-study/README.md)安装依赖，在根目录运行下列检查。涉及浏览器、数据库和容器时另走相应的实机流程。
 
 ```sh
+python3.13 -B scripts/check_book.py
+examples/bid-study/.venv/bin/python -B scripts/check_stages.py
+(cd examples/bid-study && .venv/bin/python -m pytest -q tests)
+npm --prefix examples/bid-study/web test
+npm --prefix examples/bid-study/web run build
 node --test examples/meeting-actions/review.test.js
 ```
 
-## 提交前检查
-
-- 初次阅读的人能从项目首页找到本章，并能从本章返回目录。
-- 当前章节的命令对照该章的版本执行通过，文档中写明预期输出。
-- 练习使用固定样本时说明它能验证什么，写清尚未验证的环节。
-- 示例、日志和截图中不含真实会议原文、客户信息、账号凭据或模型密钥。
+提交说明中分列做过的检查和仍未验证的条件。已有的 `ch01`、`ch02` 属于[会议助手](docs/legacy.md)，保持原样。当前阶段源码由同一提交中的正文和装配脚本生成。

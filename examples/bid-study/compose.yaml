@@ -1,0 +1,73 @@
+x-backend: &backend
+  image: bid-study-api:${TRIAL_RELEASE:?set TRIAL_RELEASE}
+  environment:
+    APP_ENV: trial
+    STORE: postgres
+    DB_HOST: db
+    DB_PORT: "5432"
+    DB_NAME: bid_trial
+    DB_USER: bid_worker
+    DB_PASSWORD_FILE: /run/secrets/worker_password
+    MODEL_MODE: replay
+  secrets: [worker_password]
+  networks: [data]
+
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: bid_trial
+      POSTGRES_PASSWORD_FILE: /run/secrets/admin_password
+    secrets: [admin_password]
+    volumes: [trialdata:/var/lib/postgresql/data]
+    networks: [data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "bid_trial"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+  migrate:
+    <<: *backend
+    command: ["alembic", "upgrade", "head"]
+    depends_on:
+      db:
+        condition: service_healthy
+  api:
+    <<: *backend
+    networks: [app, data]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - >-
+          import urllib.request as u, json, sys;
+          r = u.urlopen('http://127.0.0.1:8000/api/ready', timeout=2);
+          sys.exit(json.load(r).get('status') != 'ready')
+      interval: 5s
+      timeout: 3s
+      retries: 12
+  web:
+    image: bid-study-web:${TRIAL_RELEASE:?set TRIAL_RELEASE}
+    networks: [edge, app]
+    ports: ["127.0.0.1:${TRIAL_PORT:-18080}:80"]
+    depends_on:
+      api:
+        condition: service_healthy
+
+networks:
+  edge: {}
+  app:
+    internal: true
+  data:
+    internal: true
+volumes:
+  trialdata: {}
+secrets:
+  admin_password:
+    file: "${TRIAL_SECRETS_DIR:?set TRIAL_SECRETS_DIR}/admin_password"
+  worker_password:
+    file: "${TRIAL_SECRETS_DIR:?set TRIAL_SECRETS_DIR}/worker_password"

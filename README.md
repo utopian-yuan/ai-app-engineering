@@ -2,70 +2,44 @@
 
 **从需求到交付，构建完整的 AI 应用与企业系统。**
 
-本项目面向有基础编程能力、希望独立完成系统开发的读者。我们将围绕完整项目，从需求分析和产品设计出发，逐步完成前后端、数据库、账号与权限、管理后台、业务流程、Agent 功能、测试和部署。
+[从序章开始](docs/chapters/bid/00.md) · [九篇 39 章](docs/chapters/bid/README.md) · [启动工作台](examples/bid-study/README.md) · [阶段源码](examples/bid-study/STAGES.md) · [复验范围](docs/guide/verification.md)
 
-每一章讲清楚要解决的问题、设计取舍、实现过程和验收方法，并提供对应的代码版本。你将亲手处理多角色协作、数据隔离、资源配额、异步任务、失败恢复和运行监控等实际问题。
+学校刚发来一页更正公告。现场演示改成交视频，新的截止时间写在还没收到的第 2 页。AI 却报出了一个具体日期。你会让它替整个投标团队改日历吗？
 
-教程从一个人能够维护的规模起步，随着业务需求逐步完善，帮助你掌握开发独立产品和交付企业系统的能力。
+《AI 应用工程：从需求到交付》围绕**企业投标全生命周期管理平台**展开。读者只需有基础编程经验。先交付一个人能使用的公告复核工具，再逐步解决多人协作、材料授权、文件处理、可追溯的 AI 建议、任务恢复与企业交接。
 
-[课程目录](docs/README.md) · [从第 1 章开始](docs/chapters/01-requirements.md) · [配套源码](examples/meeting-actions/) · [参与编写](CONTRIBUTING.md)
+![真实教学工作台。原公告与更正同屏，固定回放猜出 19 日，校验器提示依据不足，提醒仍为 12 日。](docs/images/bid/review.png)
 
-## 从一句会议记录开始
+## 先完成一次复核
 
-> 陈禾周四下班前把试用名单发给客服组。要不要开放华南区试用，下次会上再定。
-
-假如 AI 从这两句话里提取出两条待办，你会让系统直接分派给同事吗？
-
-《AI 应用工程：从需求到交付》用一个小案例把问题拆开。第一句有负责人和交付物，第二句的决策还没做。**会议行动项助手**要让记录人能回看原话、修正建议，只有经过确认的事项才能进入待办清单。以后接入真实模型、增加组织协作、处理任务重试，都要保住这条规则。
-
-## 当前进度
-
-教程及配套源码持续建设中。公共主线规划 16 章，另有 3 个商业化选学模块。前两章已提供正文、示例与验收步骤。其余章节可在[课程目录](docs/README.md)查看学习目标和验收场景。
-
-| 章节 | 动手任务 | 章节版本 |
-| --- | --- | --- |
-| [01 需求分析](docs/chapters/01-requirements.md) | 把“帮我整理待办”写成可测试的业务规则 | [ch01](https://github.com/utopian-yuan/ai-app-engineering/tree/ch01) |
-| [02 产品设计](docs/chapters/02-product-design.md) | 把业务规则接到复核页，亲手修正和确认建议 | [ch02](https://github.com/utopian-yuan/ai-app-engineering/tree/ch02) |
-
-## 在本地试一次
-
-**只需浏览器。** [下载第 2 章示例与教程](https://github.com/utopian-yuan/ai-app-engineering/archive/refs/tags/ch02.zip)，解压后打开 `examples/meeting-actions/index.html`。修正第一条建议，确认后忽略第二条。页面应该显示已处理 2 条建议，清单中只有 1 条待办。
-
-示例使用固定的建议数据，无需模型密钥。刷新会重置进度。真实模型、服务端存储和多用户协作安排在后续章节。
-
-<details>
-<summary>查看复核页截图</summary>
-
-![会议行动项助手展示原话、复核表单与待办清单](docs/images/meeting-review.png)
-
-</details>
-
-**运行验收测试。** 安装 Git 和 Node.js 22 或更高版本后，执行以下命令，无需安装第三方依赖。
+[拿四页练习材料](docs/chapters/bid/samples.md)，或用 Python 3.13、Node.js 24 和 npm 在本机运行下列命令。建议先克隆仓库并进入根目录。默认使用 SQLite、虚构材料和固定回放，无需模型密钥。
 
 ```sh
-git clone https://github.com/utopian-yuan/ai-app-engineering.git
-cd ai-app-engineering
-node --test examples/meeting-actions/review.test.js
+cd examples/bid-study
+python3.13 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.lock
+python -m alembic upgrade head
+npm --prefix web ci
+npm --prefix web run build
+python -m uvicorn api.main:app --host 127.0.0.1 --port 8000
 ```
 
-预期 6 项通过、0 项失败。也可以查看 [GitHub Actions 测试记录](https://github.com/utopian-yuan/ai-app-engineering/actions/workflows/check.yml)。
+打开 [本机工作台](http://127.0.0.1:8000/)，点“新建练习”，接收 B1 并分析截止时间。核实改期后亲手暂停提醒，补入 B2，停下来观察。为什么此时还不应该恢复？[核对这四步](docs/guide/acceptance.md)。Windows 激活方式、测试和常见问题见[运行手册](examples/bid-study/README.md)。
 
-## 按目标选择路线
+## 两条线，交付同一个应用
 
-| 你想做的系统 | 先学什么 | 交付时重点检查什么 |
+| 你要完成的事 | 适合从哪里开始 | 交给下一位读者什么 |
 | --- | --- | --- |
-| 独立产品 | 需求、交互、前后端、数据、账号 | 一个人能否发布更新、恢复数据和处理失败 |
-| 企业内部系统 | 组织、权限、业务流程、审计、管理后台 | 员工调岗或离职后，谁还能查看与处理数据 |
-| 业务平台 | 角色协作、权益配额、异步任务、监控 | 高峰期能否限制用量，失败后能否安全重试 |
-| Agent 应用 | 工具权限、人工确认、效果评测 | 当模型理解错、超时或重复请求时，系统如何处理 |
+| 把客户的想法变成可检验的需求 | [1～5 章](docs/chapters/bid/part-01/01.md) | 业务模型、原型、技术取舍与七张验收卡 |
+| 让 AI 参与研发 | [6～10 章](docs/chapters/bid/part-02/06.md) | 逐步装配的 React 页面、FastAPI 接口、PostgreSQL 事务练习 |
+| 把 AI 建进应用 | [11～14 章](docs/chapters/bid/part-03/11.md) | 校验过的模型建议、单人工作台、容器试装与备份 |
+| 把工具交给团队 | [15～25 章](docs/chapters/bid/part-04/15.md) | 账号和权限设计、检索实验、业务流程、Word 与 Excel 回读 |
+| 让 Agent 承担可核查的任务 | [26～33 章](docs/chapters/bid/part-06/26.md) | PDF 审查、审批与恢复、协作研发、质量与风险评测 |
+| 交接并独立应对下一次改动 | [34～39 章](docs/chapters/bid/part-08/34.md) | 对账、上线与回退演练、验收单、两道独立开发题 |
 
-[公共主线](docs/README.md)贯穿需求、设计、实现、测试和运维。企业内部系统可以直接沿主线走到交付。做商业产品时，再按需选学[订阅、支付与用量计费](docs/extensions.md)。
+前端使用 React、TypeScript、Vite、Tailwind CSS，按 shadcn/ui 的源码组件方式维护按钮。后端采用 Python、FastAPI 模块化单体，演示 SQLite 与 PostgreSQL 两条存储路径。
 
-## 按专题阅读
+**当前提供**序章和九篇 39 章书稿，配套[单人工作台](examples/bid-study/)、[独立实验](examples/bid-study/LABS.md)和[交付演练](examples/bid-study/DELIVERY.md)。多人平台涉及的登录、组织治理、完整业务流程与生产运维包含设计推演和读者实作任务。在线模型调用单独启用。请只在隔离练习环境中使用合成材料。
 
-- [《AI 应用工程·数据库篇》](docs/README.md#数据与业务流程) · 如何从两条建议推导出表关系和写入约束
-- [《AI 应用工程·权限篇》](docs/README.md#身份权限与后台) · 如何限制一个人可以看到和修改的内容
-- [《AI 应用工程·Agent 篇》](docs/README.md#agent-与异步任务) · 如何让模型使用工具，并为失败留出恢复路径
-- [《AI 应用工程·交付篇》](docs/README.md#测试与交付) · 如何证明系统能上线、能监控、能恢复
-
-专题入口指向课程目录，尚在规划的章节会标明交付目标。每章完成后都可以从对应的 Git 标签取到当时的源码。
+[分专题阅读](docs/README.md) · [贡献与勘误](CONTRIBUTING.md) · [商业化选学](docs/extensions.md) · [早期会议助手及 ch01、ch02 标签](docs/legacy.md)
