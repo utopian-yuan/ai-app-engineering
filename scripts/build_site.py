@@ -42,7 +42,7 @@ def layout(title, current, content):
 <a href="examples-实验路线.html">逐章任务</a><a href="project-cross-book.html">三书对读</a>
 <a href="docs-guide-cases.html">术语与编号</a><a href="docs-guide-acceptance.html">验收追踪</a>
 <a href="books-README.html">下载与版本</a><a href="{GIT}">GitHub ↗</a></aside>
-<main id="article">{content}<footer>AI 工程技术系列　 /　袁梦伟　 ·　<a href="{GIT}/issues">勘误</a>　 ·　<a href="#">回到页首 ↑</a></footer></main></div>
+<main id="article">{content}<footer>AI 工程技术系列　 /　袁梦伟　 ·　<a href="{GIT}/issues">勘误</a>　 ·　<a href="books-README.html#license">MIT 许可</a>　 ·　<a href="#">回到页首 ↑</a></footer></main></div>
 <dialog id="dialog"><form method="dialog"><label for="query">查章节、小节或正文</label><button>关闭</button></form>
 <input type="search" id="query" placeholder="搜索回执、撤权或 7.3" autofocus><div id="matches" aria-live="polite"></div></dialog>
 <script src="index-data.js"></script><script src="reader.js"></script></body></html>"""

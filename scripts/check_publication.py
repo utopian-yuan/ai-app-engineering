@@ -75,10 +75,21 @@ def main():
             assert (
                 key in anchors[SITE / target(c["path"])] and "#" + key + ")" in legacy
             ), (f, key)
+    license_text = (ROOT / "LICENSE").read_text(encoding="utf-8").strip()
+    assert license_text.startswith("MIT License")
+    assert (
+        license_text
+        in BeautifulSoup(
+            (SITE / "books-README.html").read_text(encoding="utf-8"), "html.parser"
+        ).get_text()
+    )
     meta = json.loads((ROOT / "books/series.json").read_text())[0]
     assert meta["sha256"] == hashlib.sha256((ROOT / PDF).read_bytes()).hexdigest()
     with fitz.open(ROOT / PDF) as doc:
         toc = doc.get_toc()
+        assert "".join(license_text.split()) in "".join(doc[-1].get_text().split()), (
+            "合订本版权页缺少许可全文"
+        )
         assert meta["pages"] == len(doc) and meta["bookmarks"] == len(toc)
         actual = [x[1].split("　")[0] for x in toc if re.match(r"^\d+\.\d+　", x[1])]
         assert actual == [s["number"] for c in BOOK["chapters"] for s in c["sections"]]

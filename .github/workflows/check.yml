@@ -24,7 +24,8 @@ jobs:
         run: node --test examples/meeting-actions/review.test.js
 
   book:
-    runs-on: ubuntu-latest
+    # Playwright 1.58 的浏览器安装需要受支持的系统版本。
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6

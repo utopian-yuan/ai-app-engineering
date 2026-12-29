@@ -190,4 +190,10 @@ python3 lab.py project 26
 
 欢迎在 [GitHub Issues](https://github.com/utopian-yuan/ai-app-engineering/issues) 讨论开发取舍、提交勘误或分享复现结果。附上版次、章号、可公开的输入、预期与实见。请勿上传客户资料、密钥或含账号的日志。
 
-[贡献指南](CONTRIBUTING.md) · [写作规范](WRITING.md) · [版本变化](CHANGELOG.md) · [资料来源](NOTICE) · [使用许可](LICENSE)
+[贡献指南](CONTRIBUTING.md) · [写作规范](WRITING.md) · [版本变化](CHANGELOG.md)
+
+## 资料与许可
+
+本项目自有书稿与源码采用 [MIT 许可](LICENSE)。复制或分发这些内容或其实质部分时，请保留版权声明和许可声明。作者、出处与适用范围见 [NOTICE](NOTICE)。
+
+[引用资料](references/README.md)、第三方软件和关联项目各自遵循原有许可。

@@ -148,4 +148,8 @@ The teaching stack uses React, TypeScript, Vite, Python and FastAPI with SQLite 
 
 ## Participate
 
-[Issues](https://github.com/utopian-yuan/ai-app-engineering/issues) · [Contributing](CONTRIBUTING.md) · [Sources](references/README.md) · [Notice](NOTICE) · [License](LICENSE) · [VENAEON](https://www.venaeon.com/#overview)
+[Issues](https://github.com/utopian-yuan/ai-app-engineering/issues) · [Contributing](CONTRIBUTING.md) · [Sources](references/README.md) · [VENAEON](https://www.venaeon.com/#overview)
+
+## License
+
+The original book text and source code in this repository are available under the [MIT License](LICENSE). Include the copyright and permission notices in copies or substantial portions. See [NOTICE](NOTICE) for attribution. Third-party material and linked projects retain their own terms.

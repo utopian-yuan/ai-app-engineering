@@ -42,7 +42,7 @@ def main():
                     )
             if num == 9:
                 toc.append(
-                    '<h3>书后材料</h3><a href="#docs-chapters-bid-samples">练习与验收</a>　<a href="#end">后记</a>'
+                    '<h3>书后材料</h3><a href="#docs-chapters-bid-samples">练习与验收</a>　<a href="#end">后记</a>　<a href="#license">版权与许可</a>'
                 )
             if num in (5, 9):
                 toc.append("</section>")
@@ -56,6 +56,14 @@ def main():
                     label.string = BOOK["parts"][part - 1]["title"]
                     markup.h1.insert_before(label)
             chapters.append(f'<section id="{target(path)[:-5]}">{markup}</section>')
+        license_text = escape((ROOT / "LICENSE").read_text(encoding="utf-8").strip())
+        chapters.append(
+            '<section id="license"><h1>版权与许可</h1>'
+            "<p>《AI 应用工程：从需求到交付》　袁梦伟 著　广州启明致远</p>"
+            "<p>本项目自有书稿与源码采用 MIT 许可。复制或分发这些内容或其实质部分时，请保留版权声明和许可声明。引用资料和关联项目适用各自的许可。</p>"
+            '<p><a href="https://github.com/utopian-yuan/ai-app-engineering">github.com/utopian-yuan/ai-app-engineering</a></p>'
+            f"<pre>{license_text}</pre></section>"
+        )
         full = Path(tmp) / "edition.html"
         full.write_text(
             '<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>AI 应用工程 · 从需求到交付</title><style>'

@@ -156,6 +156,10 @@ def render(path, pages, printing=False):
                 + dest
                 + tail
             )
+    if path == "books/README.md":
+        license_text = soup.new_tag("pre")
+        license_text.string = (ROOT / "LICENSE").read_text(encoding="utf-8").strip()
+        soup.append(license_text)
     for table in soup.find_all("table"):
         table.wrap(soup.new_tag("div", attrs={"class": "grid"}))
     if not soup.h1:

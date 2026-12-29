@@ -1,6 +1,21 @@
-AI 应用工程 · 从需求到交付
-Copyright (c) 袁梦伟
+MIT License
 
-本版保留现有权利范围。书稿、代码、插图与配套材料未在此另行授予通用开源或转载许可。已有独立许可或法律另有规定的部分按相应条款处理。复用与授权事宜请联系维护者。
+Copyright (c) 2026 广州启明致远
 
-This edition does not grant an additional blanket license for the text, code, illustrations or companion materials. Existing third-party terms and applicable statutory rights are unaffected. Contact the maintainer for permissions.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
