@@ -7,7 +7,7 @@ from textwrap import indent
 
 ROOT = Path(__file__).resolve().parents[1]
 APP = ROOT / "examples/bid-study"
-BOOK = ROOT / "docs/chapters/bid"
+BOOK = ROOT / "book"
 
 
 def fragments(n):

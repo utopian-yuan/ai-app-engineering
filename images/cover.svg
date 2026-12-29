@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1320" viewBox="0 0 960 1320" role="img" aria-labelledby="title">
+<title id="title">AI 应用工程 · 从需求到交付</title>
+<defs>
+ <linearGradient id="ink" x2="0.5" y2="1"><stop stop-color="#0c222f"/><stop offset="1" stop-color="#103d46"/></linearGradient>
+ <pattern id="grid" width="52" height="30" patternUnits="userSpaceOnUse"><path d="M0 0L52 30M0 30L52 0" stroke="#8ed8ce" stroke-opacity=".38" fill="none"/></pattern>
+ <g id="plate"><path d="M-344 0L0-198 344 0 0 198Z" stroke="#91d6c9" fill="#10333f" stroke-width="3"/><path d="M-344 0L0-198 344 0 0 198Z" fill="url(#grid)"/><path d="M-344 0v12L0 210l344-198V0L0 198Z" stroke="#91d6c9" fill="#247575" stroke-width="2"/></g>
+</defs>
+<rect width="960" height="1320" fill="url(#ink)"/>
+<g font-family="PingFang SC,Noto Sans CJK SC,Microsoft YaHei,sans-serif">
+<path d="M74 122H886M74 1199H886" stroke="#75b5ac" stroke-width="2"/>
+<text x="73" y="89" fill="#ccece4" font-size="27" letter-spacing="5">AI 工程技术系列</text>
+<text x="885" y="89" text-anchor="end" fill="#f69263" font-size="26" font-family="monospace">VOL. 03</text>
+<text x="64" y="283" font-weight="800" font-size="140" letter-spacing="3" fill="#f6f4eb">AI 应用工程</text>
+<text x="76" y="378" font-size="57" font-weight="500" letter-spacing="13" fill="#e5eee7">从需求到交付</text>
+<text x="80" y="443" fill="#95d6ca" font-size="23" letter-spacing="4">AI APPLICATION ENGINEERING</text>
+<g transform="translate(480 952)"><use href="#plate"/><use href="#plate" y="-130"/><use href="#plate" y="-260"/>
+<path fill="none" stroke="#ff9867" stroke-width="10" stroke-linejoin="round" d="M-340 100 -184 10V-155L-55-230V-317L81-395M-55-230L78-154V-36L209 40V110"/>
+<path d="M-55-230 72-303 202-228" stroke="#e4faf1" stroke-width="6" fill="none"/>
+<g fill="#ff9966" stroke="#0f3441" stroke-width="6"><circle cx="-340" cy="100" r="15"/><circle cx="-184" cy="10" r="15"/><circle cx="-184" cy="-155" r="15"/><circle cx="81" cy="-395" r="15"/><circle cx="-55" cy="-230" r="15"/><circle cx="78" cy="-154" r="15"/><circle cx="78" cy="-36" r="15"/><circle cx="209" cy="40" r="15"/><circle cx="209" cy="110" r="15"/></g>
+<path d="M-56-275l38 22v44l-38 22-38-22v-44Z" fill="#ec6336"/><path d="M-94-253l38 22 38-22-38-22Z" fill="#ffbc89"/><path d="M-94-253l38 22v44l-38-22Z" fill="#ff9054"/>
+</g><text x="73" y="1266" fill="#ecf3ec" font-size="28" letter-spacing="5">袁梦伟　著</text><text x="885" y="1266" text-anchor="end" fill="#bde9dd" font-size="25" letter-spacing="4">第一版</text></g></svg>

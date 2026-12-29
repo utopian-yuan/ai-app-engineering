@@ -1,6 +1,6 @@
 # 用七张验收卡追到工作台
 
-[第 2 章](../chapters/bid/part-01/02.md) · [共用材料](../chapters/bid/samples.md) · [启动步骤](../../examples/bid-study/README.md) · [接口测试](../../examples/bid-study/tests/test_review.py) · [浏览器测试](../../examples/bid-study/tests/browser.py)
+[第 2 章](../../book/part-01/02.md) · [共用材料](../chapters/bid/samples.md) · [启动步骤](../../examples/bid-study/README.md) · [接口测试](../../examples/bid-study/tests/test_review.py) · [浏览器测试](../../examples/bid-study/tests/browser.py)
 
 ![四步复核。收到更正，核实改期，补页，核准日期。第三步仍保持暂停。](../images/bid/decision.png)
 

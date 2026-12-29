@@ -1,6 +1,6 @@
 # 第 14 章单人试装与第 35～37 章交接练习
 
-[工作台](README.md) · [镜像和进程说明](../../docs/chapters/bid/part-03/14.md) · [交接单](../../docs/guide/handover.md)
+[工作台](README.md) · [镜像和进程说明](../../book/part-03/14.md) · [交接单](../../docs/guide/handover.md)
 
 适用于有 Docker、Compose 插件、Python 3.13 和 Bash 的独立练习环境。从 `examples/bid-study` 操作。只处理虚构公告。Web 入口只绑定主机回环地址，数据库不映射宿主机端口。准备新的项目名、密钥目录和空闲端口。确认 Docker 当前目标属于自己且没有同名卷。全程在同一个终端进行。第 14 章的手动角色创建与下面的辅助命令任选一种，项目名和端口统一采用自己这一组值。
 

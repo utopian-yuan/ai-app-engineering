@@ -1,0 +1,476 @@
+{
+  "edition": "AAE-01",
+  "product": "https://github.com/utopian-yuan/ontology-bid",
+  "commit": "97d8deb8865fab24ed0e5a7554e960bd0923b236",
+  "cases": [
+    {
+      "id": "notice",
+      "name": "更正与缺页",
+      "note": "公告依据与生效时点",
+      "source": "bid/ontology/basis.rq",
+      "check": "tests/test_rules.py",
+      "suite": "test_review",
+      "pattern": "ac01 or ac02 or ac03 or ac04 or ac05 or ac06"
+    },
+    {
+      "id": "contract-review",
+      "name": "合同错附与补证",
+      "note": "送审稿逐页核查",
+      "source": "bid/review.py",
+      "check": "tests/test_matrix.py",
+      "suite": "test_labs",
+      "pattern": "pdf_findings or signed_vs_permitted"
+    },
+    {
+      "id": "knowledge",
+      "name": "企业知识与授权",
+      "note": "企业来源和引用范围",
+      "source": "bid/ontology/internal_sources.rq",
+      "check": "tests/test_dossier.py",
+      "suite": "test_labs",
+      "pattern": "cross_scope or ranking or impact or metrics or restore_requires"
+    },
+    {
+      "id": "qualification",
+      "name": "人员与业绩",
+      "note": "人员和证书的证据关系",
+      "source": "bid/ontology/shapes.ttl",
+      "check": "tests/test_dossier.py",
+      "example": "lab.py"
+    },
+    {
+      "id": "document",
+      "name": "生成、回读与审批",
+      "note": "交付文件独立核对",
+      "source": "bid/bundle.py",
+      "check": "tests/test_matrix.py",
+      "suite": "test_labs",
+      "pattern": "office_roundtrip or signed_vs_permitted"
+    },
+    {
+      "id": "agent",
+      "name": "审批、执行与恢复",
+      "note": "补证办理和换稿复核",
+      "source": "bid/corrections.py",
+      "check": "tests/test_corrections.py",
+      "suite": "test_labs",
+      "pattern": "approval_and_recovery"
+    },
+    {
+      "id": "pricing",
+      "name": "报价与核账",
+      "note": "报价在交付包中的位置",
+      "source": "docs/development/lifecycle.md",
+      "check": "bid/bundle.py",
+      "suite": "test_labs",
+      "pattern": "office_roundtrip or usage"
+    },
+    {
+      "id": "delivery",
+      "name": "部署与交接",
+      "note": "产品验证和恢复记录",
+      "source": "docs/development/agent-dev5.md",
+      "check": "docs/development/lifecycle.md",
+      "suite": "test_labs",
+      "pattern": "usage or restore_requires or approval_and_recovery"
+    }
+  ],
+  "lessons": [
+    {
+      "chapter": 0,
+      "topic": "notice",
+      "task": "只取 A1、A2 和 B1，给小林回两句话",
+      "expected": "能安排录制，但没有依据写明新日期",
+      "ai": 32,
+      "ontology": 9,
+      "deliverable": "交班单，分开已知和待核"
+    },
+    {
+      "chapter": 1,
+      "topic": "notice",
+      "task": "访谈一次改期经过，给首版删一项功能",
+      "expected": "演示与提醒分别有负责人和验收动作",
+      "ai": 32,
+      "ontology": 3,
+      "deliverable": "需求范围与未验证假设"
+    },
+    {
+      "chapter": 2,
+      "topic": "notice",
+      "task": "把更正拆成独立条款并列反例",
+      "expected": "缺 B2 仍能确认视频，首页沿用 A2",
+      "ai": 32,
+      "ontology": 10,
+      "deliverable": "需求与验收卡"
+    },
+    {
+      "chapter": 3,
+      "topic": "notice",
+      "task": "从 P0 演练保存后失去响应",
+      "expected": "能从待核状态找到原号，不重复提交",
+      "ai": 34,
+      "ontology": 9,
+      "deliverable": "可点原型与失败分支"
+    },
+    {
+      "chapter": 4,
+      "topic": "notice",
+      "task": "沿暂停动作标出各模块读写的数据",
+      "expected": "补页不会直接创建新的人工决定",
+      "ai": 32,
+      "ontology": 4,
+      "deliverable": "模块边界和时序"
+    },
+    {
+      "chapter": 5,
+      "topic": "notice",
+      "task": "排出发布个人工具前的最小任务",
+      "expected": "依赖、负责人、验收和回退都有人接手",
+      "ai": 37,
+      "ontology": 34,
+      "deliverable": "里程碑与风险"
+    },
+    {
+      "chapter": 6,
+      "topic": "notice",
+      "task": "启动首个工作台并停掉后端",
+      "expected": "页面仍能展示已有材料并报告连接异常",
+      "ai": 22,
+      "ontology": 30,
+      "deliverable": "本地开发环境"
+    },
+    {
+      "chapter": 7,
+      "topic": "notice",
+      "task": "让助手区分未选包与选中空包",
+      "expected": "清空和切到空包时提示不同",
+      "ai": 36,
+      "ontology": 8,
+      "deliverable": "两组选择状态与回归"
+    },
+    {
+      "chapter": 8,
+      "topic": "notice",
+      "task": "手写逐项复核表并试一次刷新",
+      "expected": "能指出本地草稿与正式保存的区别",
+      "ai": 32,
+      "ontology": 22,
+      "deliverable": "带出处的复核页"
+    },
+    {
+      "chapter": 9,
+      "topic": "notice",
+      "task": "重复提交一条暂停命令，再换理由",
+      "expected": "同号同内容认回旧决定，换内容被拒",
+      "ai": 34,
+      "ontology": 9,
+      "deliverable": "接口契约与进程内回执"
+    },
+    {
+      "chapter": 10,
+      "topic": "notice",
+      "task": "推演三个时钟，写下 09:10 与 09:20 的查询",
+      "expected": "区分收件与决定，重放不增加记录",
+      "ai": 32,
+      "ontology": 9,
+      "deliverable": "关系表、事务与历史"
+    },
+    {
+      "chapter": 11,
+      "topic": "notice",
+      "task": "让同一模型接口分别返回空、超时和截断",
+      "expected": "调用方能区别失败和正常完成",
+      "ai": 22,
+      "ontology": 24,
+      "deliverable": "离线调用适配器"
+    },
+    {
+      "chapter": 12,
+      "topic": "notice",
+      "task": "给出结构合法却无出处的 19 日",
+      "expected": "校验结果不允许直接更改提醒",
+      "ai": 32,
+      "ontology": 27,
+      "deliverable": "候选校验器"
+    },
+    {
+      "chapter": 13,
+      "topic": "notice",
+      "task": "合并候选与人工确认，再让旧分析晚到",
+      "expected": "完成 D0 到 D2，迟到建议只留档",
+      "ai": 32,
+      "ontology": 29,
+      "deliverable": "单人复核闭环"
+    },
+    {
+      "chapter": 14,
+      "topic": "delivery",
+      "task": "照试装手册启动后备份到隔离环境",
+      "expected": "从还原目标按旧号回查，记录版本与差异",
+      "ai": 44,
+      "ontology": 39,
+      "deliverable": "安装与还原记录"
+    },
+    {
+      "chapter": 15,
+      "topic": "knowledge",
+      "task": "比较停用前后的同一请求",
+      "expected": "界面和服务端都按当前身份判断",
+      "ai": 39,
+      "ontology": 28,
+      "deliverable": "登录与会话设计"
+    },
+    {
+      "chapter": 16,
+      "topic": "knowledge",
+      "task": "两个项目各有包 1，切换身份后重查",
+      "expected": "另一项目的原件不能跨包引用",
+      "ai": 44,
+      "ontology": 28,
+      "deliverable": "角色、对象与权限矩阵"
+    },
+    {
+      "chapter": 17,
+      "topic": "contract-review",
+      "task": "把五页稿的第三页换成不可读页",
+      "expected": "标出未读范围，暂缓自动补证",
+      "ai": 44,
+      "ontology": 19,
+      "deliverable": "解析与页码定位"
+    },
+    {
+      "chapter": 18,
+      "topic": "agent",
+      "task": "模拟任务中断后重新打开",
+      "expected": "保留任务进度和原意见，不能重复办理",
+      "ai": 39,
+      "ontology": 29,
+      "deliverable": "任务恢复协议"
+    },
+    {
+      "chapter": 19,
+      "topic": "knowledge",
+      "task": "建立合同台账，抽走一份签署页",
+      "expected": "证明状态与可用范围分开记录",
+      "ai": 32,
+      "ontology": 22,
+      "deliverable": "可追溯的知识条目"
+    },
+    {
+      "chapter": 20,
+      "topic": "knowledge",
+      "task": "手算前两名，再清点全台账",
+      "expected": "检索命中不能代替完整清点",
+      "ai": 27,
+      "ontology": 25,
+      "deliverable": "检索与证据清单"
+    },
+    {
+      "chapter": 21,
+      "topic": "qualification",
+      "task": "按可核实业绩决定是否投入准备",
+      "expected": "未确认的证明标出责任人和复查时间",
+      "ai": 44,
+      "ontology": 36,
+      "deliverable": "立项意见"
+    },
+    {
+      "chapter": 22,
+      "topic": "document",
+      "task": "更换已引用的附件，定位需要重审的项",
+      "expected": "旧签核不能直接覆盖新文件",
+      "ai": 44,
+      "ontology": 38,
+      "deliverable": "协作状态与退回路径"
+    },
+    {
+      "chapter": 23,
+      "topic": "document",
+      "task": "把一个生成段落与原要求逐句核对",
+      "expected": "冲突句和无出处的承诺都交人复核",
+      "ai": 32,
+      "ontology": 24,
+      "deliverable": "带依据的局部草稿"
+    },
+    {
+      "chapter": 24,
+      "topic": "document",
+      "task": "生成 Word 和 Excel，编辑后重新读入",
+      "expected": "能定位改动的承诺和公式范围",
+      "ai": 44,
+      "ontology": 19,
+      "deliverable": "文件回读差异"
+    },
+    {
+      "chapter": 25,
+      "topic": "pricing",
+      "task": "比较逐项取整和汇总取整",
+      "expected": "列出一分钱差异及采用的规则",
+      "ai": 44,
+      "ontology": 16,
+      "deliverable": "报价重算与责任人"
+    },
+    {
+      "chapter": 26,
+      "topic": "contract-review",
+      "task": "只凭送审稿判断 A、B、C 的证明情况",
+      "expected": "缺 A 与错附 B 分列，未核授权另列",
+      "ai": 44,
+      "ontology": 27,
+      "deliverable": "独立审标报告"
+    },
+    {
+      "chapter": 27,
+      "topic": "agent",
+      "task": "先让批准过期，再在有效批准后丢回包",
+      "expected": "能查到唯一补证单，越权动作没有写入",
+      "ai": 34,
+      "ontology": 28,
+      "deliverable": "执行与回执"
+    },
+    {
+      "chapter": 28,
+      "topic": "agent",
+      "task": "把多步办理停在工具写入后",
+      "expected": "恢复后能区分待查、已写和人工接手",
+      "ai": 39,
+      "ontology": 29,
+      "deliverable": "多步骤任务恢复"
+    },
+    {
+      "chapter": 29,
+      "topic": "delivery",
+      "task": "换一份已签文件后重查整包",
+      "expected": "核对当前版本、回执和放行依据",
+      "ai": 44,
+      "ontology": 39,
+      "deliverable": "签后交付清单"
+    },
+    {
+      "chapter": 30,
+      "topic": "agent",
+      "task": "把接口和验证交给不同工作区",
+      "expected": "按同一契约合并，复算受影响的响应",
+      "ai": 38,
+      "ontology": 33,
+      "deliverable": "研发分工和集成记录"
+    },
+    {
+      "chapter": 31,
+      "topic": "contract-review",
+      "task": "让断网检查在查询尚未结束时停住",
+      "expected": "等待原号返回与下一步可用，排除假成功",
+      "ai": 39,
+      "ontology": 17,
+      "deliverable": "分层回归用例"
+    },
+    {
+      "chapter": 32,
+      "topic": "knowledge",
+      "task": "对一组重复预测重算指标",
+      "expected": "分开分母、重复项与业务漏检",
+      "ai": 44,
+      "ontology": 17,
+      "deliverable": "带错例的评测表"
+    },
+    {
+      "chapter": 33,
+      "topic": "knowledge",
+      "task": "撤销权限后再看原有引用",
+      "expected": "保留历史，当前使用仍需复核",
+      "ai": 39,
+      "ontology": 28,
+      "deliverable": "风险与数据检查单"
+    },
+    {
+      "chapter": 34,
+      "topic": "pricing",
+      "task": "将页面查看次数换成实际调用明细",
+      "expected": "区分事件汇总、计费和权益",
+      "ai": 44,
+      "ontology": 34,
+      "deliverable": "管理后台核账记录"
+    },
+    {
+      "chapter": 35,
+      "topic": "delivery",
+      "task": "在带旧数据的版本上设计一次回退",
+      "expected": "保留迁移以后新增且仍有效的业务事实",
+      "ai": 39,
+      "ontology": 33,
+      "deliverable": "发布和回退演练"
+    },
+    {
+      "chapter": 36,
+      "topic": "delivery",
+      "task": "从一次失败追到影响范围",
+      "expected": "区分重试、人工干预和恢复的时点",
+      "ai": 39,
+      "ontology": 34,
+      "deliverable": "故障复盘"
+    },
+    {
+      "chapter": 37,
+      "topic": "delivery",
+      "task": "请接手者只按交付说明核对安装",
+      "expected": "交付范围、遗留问题与验收人清楚",
+      "ai": 44,
+      "ontology": 39,
+      "deliverable": "独立交接单"
+    },
+    {
+      "chapter": 38,
+      "topic": "notice",
+      "task": "独立实现澄清处理，先写验收条件",
+      "expected": "每个问题能追到有效依据与答复",
+      "ai": 32,
+      "ontology": 37,
+      "deliverable": "第一次毕业交付"
+    },
+    {
+      "chapter": 39,
+      "topic": "knowledge",
+      "task": "在旧数据上增加限时授权",
+      "expected": "换包与回退后都不能恢复失效授权",
+      "ai": 44,
+      "ontology": 39,
+      "deliverable": "升级、复测和接手记录"
+    }
+  ],
+  "reading": {
+    "ai": {
+      "32": "https://github.com/utopian-yuan/llm-agent-book/blob/651048c5b2d4aeac230155ada265d0409da941b1/book/06-rag/32-实战上篇-更正公告改了哪几条.md",
+      "34": "https://github.com/utopian-yuan/llm-agent-book/blob/651048c5b2d4aeac230155ada265d0409da941b1/book/07-agents/34-手写智能体循环.md",
+      "37": "https://github.com/utopian-yuan/llm-agent-book/blob/651048c5b2d4aeac230155ada265d0409da941b1/book/07-agents/37-工具设计与MCP.md",
+      "22": "https://github.com/utopian-yuan/llm-agent-book/blob/651048c5b2d4aeac230155ada265d0409da941b1/book/05-applications/22-提示词与上下文学习.md",
+      "36": "https://github.com/utopian-yuan/llm-agent-book/blob/651048c5b2d4aeac230155ada265d0409da941b1/book/07-agents/36-把经验写成Skill.md",
+      "44": "https://github.com/utopian-yuan/llm-agent-book/blob/651048c5b2d4aeac230155ada265d0409da941b1/book/08-reliable-agents/44-实战下篇复核一份投标文件.md",
+      "39": "https://github.com/utopian-yuan/llm-agent-book/blob/651048c5b2d4aeac230155ada265d0409da941b1/book/08-reliable-agents/39-数据权限隔离与人工确认.md",
+      "27": "https://github.com/utopian-yuan/llm-agent-book/blob/651048c5b2d4aeac230155ada265d0409da941b1/book/06-rag/27-检索增强生成.md",
+      "38": "https://github.com/utopian-yuan/llm-agent-book/blob/651048c5b2d4aeac230155ada265d0409da941b1/book/07-agents/38-规划与多智能体协作.md"
+    },
+    "ontology": {
+      "9": "https://github.com/utopian-yuan/ontology-book/blob/46318c60fc083fdce9445dd1ec2971280c2234b4/book/02-建立模型/09-事件、时间、状态与生命周期.md",
+      "3": "https://github.com/utopian-yuan/ontology-book/blob/46318c60fc083fdce9445dd1ec2971280c2234b4/book/01-理解问题/03-用业务问题定义项目范围.md",
+      "10": "https://github.com/utopian-yuan/ontology-book/blob/46318c60fc083fdce9445dd1ec2971280c2234b4/book/02-建立模型/10-规则、约束与跨部门流程建模.md",
+      "4": "https://github.com/utopian-yuan/ontology-book/blob/46318c60fc083fdce9445dd1ec2971280c2234b4/book/01-理解问题/04-本体工程的生命周期与整体架构.md",
+      "34": "https://github.com/utopian-yuan/ontology-book/blob/46318c60fc083fdce9445dd1ec2971280c2234b4/book/06-企业架构与治理/34-企业本体工程的实施与持续运营.md",
+      "30": "https://github.com/utopian-yuan/ontology-book/blob/46318c60fc083fdce9445dd1ec2971280c2234b4/book/06-企业架构与治理/30-企业本体系统的架构与技术选型.md",
+      "8": "https://github.com/utopian-yuan/ontology-book/blob/46318c60fc083fdce9445dd1ec2971280c2234b4/book/02-建立模型/08-身份、标识与实体消歧.md",
+      "22": "https://github.com/utopian-yuan/ontology-book/blob/46318c60fc083fdce9445dd1ec2971280c2234b4/book/04-企业知识工程/22-知识审核、发布与证据追溯.md",
+      "24": "https://github.com/utopian-yuan/ontology-book/blob/46318c60fc083fdce9445dd1ec2971280c2234b4/book/05-本体与人工智能/24-本体与大语言模型的协作机制.md",
+      "27": "https://github.com/utopian-yuan/ontology-book/blob/46318c60fc083fdce9445dd1ec2971280c2234b4/book/05-本体与人工智能/27-本体、规则与大模型的协同推理.md",
+      "29": "https://github.com/utopian-yuan/ontology-book/blob/46318c60fc083fdce9445dd1ec2971280c2234b4/book/05-本体与人工智能/29-Agent运行时怎样使用本体.md",
+      "39": "https://github.com/utopian-yuan/ontology-book/blob/46318c60fc083fdce9445dd1ec2971280c2234b4/book/07-综合实战/39-综合验收、价值评估与项目交付.md",
+      "28": "https://github.com/utopian-yuan/ontology-book/blob/46318c60fc083fdce9445dd1ec2971280c2234b4/book/05-本体与人工智能/28-本体驱动的Agent与受控业务行动.md",
+      "19": "https://github.com/utopian-yuan/ontology-book/blob/46318c60fc083fdce9445dd1ec2971280c2234b4/book/04-企业知识工程/19-企业文档解析与结构化处理.md",
+      "25": "https://github.com/utopian-yuan/ontology-book/blob/46318c60fc083fdce9445dd1ec2971280c2234b4/book/05-本体与人工智能/25-本体驱动的检索增强生成.md",
+      "36": "https://github.com/utopian-yuan/ontology-book/blob/46318c60fc083fdce9445dd1ec2971280c2234b4/book/07-综合实战/36-接手一个真实业务问题：从招标文件到项目任务.md",
+      "38": "https://github.com/utopian-yuan/ontology-book/blob/46318c60fc083fdce9445dd1ec2971280c2234b4/book/07-综合实战/38-投标文件生成、智能审核与业务协同.md",
+      "16": "https://github.com/utopian-yuan/ontology-book/blob/46318c60fc083fdce9445dd1ec2971280c2234b4/book/03-形式化与验证/16-业务规则的形式化与执行.md",
+      "33": "https://github.com/utopian-yuan/ontology-book/blob/46318c60fc083fdce9445dd1ec2971280c2234b4/book/06-企业架构与治理/33-本体的版本管理与协同治理.md",
+      "17": "https://github.com/utopian-yuan/ontology-book/blob/46318c60fc083fdce9445dd1ec2971280c2234b4/book/03-形式化与验证/17-本体测试与质量评价.md",
+      "37": "https://github.com/utopian-yuan/ontology-book/blob/46318c60fc083fdce9445dd1ec2971280c2234b4/book/07-综合实战/37-基于本体的投标分析与方案决策.md"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+@page{size:210mm 297mm;margin:21mm 19mm 20mm;
+@top-left{content:"AI 应用工程    /    从需求到交付";font:9pt "PingFang SC",sans-serif;color:#426066}
+@top-right{content:"AAE   ·   01";font:9pt Arial;color:#426066}
+@bottom-center{content:counter(page);font:10pt Georgia;color:#43606a}}
+@page:first{margin:0;@top-left{content:none}@top-right{content:none}@bottom-center{content:none}}
+*{box-sizing:border-box}
+body{margin:0;color:#182e38;font:11pt/1.66 "Songti SC","Noto Serif CJK SC",serif;overflow-wrap:anywhere}
+.cover{height:296.7mm;width:210mm}.cover img{object-fit:fill;max-height:none;height:100%;width:100%;display:block}
+section{break-before:page}
+h1,h2,h3,h4,th,.part{font-family:"PingFang SC","Noto Sans CJK SC",sans-serif;line-height:1.44;break-after:avoid}
+.part{font-size:10pt;color:#137368;letter-spacing:1px;margin:0 0 3mm}
+h1{font-size:21pt;color:#10333f;margin:0 0 6mm;padding:0 0 4mm;border-bottom:2pt solid #26796f}
+h2{font-size:15pt;color:#155e59;margin:7mm 0 3mm}
+h3,h4{font-size:12pt;margin:5mm 0 2mm}
+.toc{font-size:11pt;line-height:1.57}.toc h3{font-size:12pt;color:#1b7369;margin:4mm 0 1mm}.toc a{color:#132f3e}
+p{orphans:2;widows:2;margin:0 0 2.7mm}a{color:#086b64;text-decoration:none}
+pre,code{font:9pt/1.45 Menlo,"Noto Sans Mono",monospace;tab-size:4}
+pre{background:#f0f5f5;border-left:2pt solid #4b8e88;white-space:pre-wrap;overflow-wrap:anywhere;padding:2.5mm 3mm}
+li{margin-bottom:1mm}ul,ol{padding-left:6mm}blockquote{margin:3mm 0;padding:2mm 4mm;border-left:2pt solid #cb602e;background:#fcf4e9}
+blockquote p:last-child,td p:last-child{margin:0}
+table{border-collapse:collapse;font-size:9pt;line-height:1.47;width:100%;margin:3mm 0 4mm}
+thead{display:table-header-group}tr,figure,blockquote{break-inside:avoid}th,td{border:.25mm solid #cfdbdf;padding:1.45mm;vertical-align:top}th{background:#e2efed;text-align:left}th:first-child{min-width:16mm}td code{font-size:8pt}
+img{max-width:100%;max-height:169mm;object-fit:contain}figure{margin:4mm 0;text-align:center}figure img{width:100%;max-height:151mm}figcaption{font:9pt "PingFang SC",sans-serif;color:#426066}

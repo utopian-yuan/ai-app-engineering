@@ -1,6 +1,6 @@
 # 复核工作台的交互约定
 
-[第 3 章](../../docs/chapters/bid/part-01/03.md) · [第 8 章](../../docs/chapters/bid/part-02/08.md) · [页面](web/src/App.tsx) · [组件](web/src/components/ui/button.tsx) · [样式](web/src/style.css)
+[第 3 章](../../book/part-01/03.md) · [第 8 章](../../book/part-02/08.md) · [页面](web/src/App.tsx) · [组件](web/src/components/ui/button.tsx) · [样式](web/src/style.css)
 
 让审阅人同时答出三件事，正在看哪一项、原句在哪里、点击以后变化什么。把展示数据交给 [model.ts](web/src/model.ts)，写入条件交给服务端。模型候选没有直接提交按钮。
 

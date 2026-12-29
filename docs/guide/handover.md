@@ -1,6 +1,6 @@
 # 单次交付与独立验收记录
 
-[试装手册](../../examples/bid-study/DELIVERY.md) · [第 37 章](../chapters/bid/part-08/37.md) · [毕业委托](../chapters/bid/part-09/38.md)
+[试装手册](../../examples/bid-study/DELIVERY.md) · [第 37 章](../../book/part-08/37.md) · [毕业委托](../../book/part-09/38.md)
 
 复制本页，每次验收保留一份。让接手人操作，作者只观察。出现卡点时记录他第一句求助的话。材料、截图和日志均使用合成数据。
 

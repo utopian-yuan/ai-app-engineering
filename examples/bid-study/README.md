@@ -1,6 +1,6 @@
 # 学校采购公告复核工作台
 
-[返回全书](../../docs/chapters/bid/README.md) · [验收卡](../../docs/guide/acceptance.md) · [阶段开发](STAGES.md) · [后续实验](LABS.md) · [容器交付](DELIVERY.md) · [可选模型对照](ONLINE.md)
+[返回全书](../../book/目录.md) · [验收卡](../../docs/guide/acceptance.md) · [阶段开发](STAGES.md) · [后续实验](LABS.md) · [容器交付](DELIVERY.md) · [可选模型对照](ONLINE.md)
 
 本目录是第 13～14 章的整合版，面向**一个人、本机、固定四页虚构公告**。每次新建练习都从原公告和一条已确认的站内提醒开始，保存后可以刷新、重启和回查。它不提供多人登录，知道项目地址的本机使用者都能操作。不要公开端口或放入真实投标内容。
 

@@ -1,0 +1,53 @@
+name: 阅读站与出版核对
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reader-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  reader:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: 检查 Markdown、清单、PDF、站内跳转与离线材料
+        run: |
+          python -m pip install -r scripts/requirements-publish.txt
+          python -B scripts/check_book.py
+          python -B scripts/build_site.py
+          python -B scripts/check_publication.py
+      - name: 回放站点和解压版的阅读操作
+        run: |
+          python -m playwright install --with-deps chromium
+          python -B scripts/check_reader.py
+      - uses: actions/upload-pages-artifact@v4
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          path: site
+  deploy:
+    needs: reader
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: 发布读本站点
+        uses: actions/deploy-pages@v4
+        id: publish

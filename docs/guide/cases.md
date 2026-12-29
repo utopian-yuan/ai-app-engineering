@@ -1,6 +1,6 @@
 # 跟着一笔决定读全书
 
-[全书目录](../chapters/bid/README.md) · [练习原文与空白复核单](../chapters/bid/samples.md) · [验收卡](acceptance.md)
+[全书目录](../../book/目录.md) · [练习原文与空白复核单](../chapters/bid/samples.md) · [验收卡](acceptance.md)
 
 全书围绕同一个投标平台。不同章节用不同输入检验它。请先在笔记顶端写清**主体、项目、包、观察日、材料范围、人员与动作**，再引用任何编号。单看一个字母无法识别一份材料。
 
